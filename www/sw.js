@@ -1,5 +1,5 @@
 // Sakura Kitchen ASMR — network-first service worker.
-const CACHE = 'sakura-kitchen-v1';
+const CACHE = 'sakura-kitchen-v2';
 const ASSETS = [
   './', './index.html', './manifest.json',
   './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png',
