@@ -1,0 +1,17 @@
+{
+  "name": "Sakura Kitchen ASMR",
+  "short_name": "Sakura Kitchen",
+  "id": "/sakura-kitchen/",
+  "description": "A kawaii make-believe ASMR kitchen — cook pretend treats, play cosy appliance sounds, feed Yuki-chan, and decorate your room.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#fdf0f5",
+  "theme_color": "#f7c5d5",
+  "categories": ["kids", "games", "entertainment"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
