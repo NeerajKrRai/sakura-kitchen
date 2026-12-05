@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
+<title>🌸 Sakura Kitchen ASMR</title>
+<meta name="description" content="A kawaii make-believe ASMR kitchen — cook pretend treats, play cosy appliance sounds, feed Yuki-chan, and decorate your room. No ads, no tracking.">
+<meta name="theme-color" content="#f7c5d5">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Sakura Kitchen">
+<!-- Social share preview -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Neeksha's Apps">
+<meta property="og:title" content="Sakura Kitchen ASMR">
+<meta property="og:description" content="A kawaii make-believe ASMR kitchen — cook pretend treats, play cosy appliance sounds, feed Yuki-chan, and decorate your room.">
+<meta property="og:url" content="https://apps.neeksha.com/sakura-kitchen/">
+<meta property="og:image" content="https://apps.neeksha.com/sakura-kitchen/icons/icon-512.png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Sakura Kitchen ASMR">
+<meta name="twitter:description" content="A kawaii make-believe ASMR kitchen — cook pretend treats and cosy sounds.">
+<meta name="twitter:image" content="https://apps.neeksha.com/sakura-kitchen/icons/icon-512.png">
+<style>
+@font-face{font-family:'Send Flowers';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/SendFlowers-latin.woff2') format('woff2')}
+@font-face{font-family:'Nunito';font-style:normal;font-weight:400 800;font-display:swap;src:url('fonts/Nunito-latin.woff2') format('woff2')}
+:root {
+  --pink: #f7c5d5; --deep: #e8879c; --light: #fdf0f5; --petal: #fbdde8;
+  --dark: #c45c7a; --gold: #f0c060; --gold-l: #fff3c0;
+  --wood: #c8956a; --wood-d: #a07050; --counter: #ede0cc; --wall: #fce8f2;
+  --steel: #c8d8e8; --steel-d: #a0b8cc; --cream: #faf5ee;
+  --shadow: rgba(180,80,110,0.13); --text: #4a2a3a; --text-l: #9a7a8a;
+  --mint: #d4edda; --green: #7aaa7a;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Nunito',sans-serif;background:linear-gradient(135deg,#fdf0f5,#f5eaf8);min-height:100vh;color:var(--text);overflow-x:hidden}
+
+/* PETALS */
+.petal-bg{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.petal{position:absolute;animation:petalFall linear infinite;opacity:0.35}
+@keyframes petalFall{0%{transform:translateY(-30px) rotate(0deg) translateX(0);opacity:0}15%{opacity:0.5}85%{opacity:0.3}100%{transform:translateY(105vh) rotate(400deg) translateX(30px);opacity:0}}
+
+/* HEADER */
+.hdr{position:sticky;top:0;z-index:100;background:linear-gradient(90deg,#fad5e8,#fce8f5,#fad5e8);border-bottom:3px solid var(--deep);padding:9px 18px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 4px 18px var(--shadow)}
+.hdr-title{font-family:'Send Flowers',cursive;font-size:1.9rem;background:linear-gradient(135deg,var(--dark),#9030a0);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.merits{background:linear-gradient(135deg,var(--gold-l),#ffe066);border:2px solid var(--gold);border-radius:20px;padding:5px 14px;font-family:'Send Flowers',cursive;font-size:1.05rem;color:#6a4a00;display:flex;align-items:center;gap:5px;box-shadow:0 2px 8px rgba(240,192,96,0.4);cursor:pointer;transition:transform .2s}
+.merits:hover{transform:scale(1.05)}
+
+/* TABS */
+.tabs{display:flex;background:var(--petal);border-bottom:3px solid var(--deep);position:sticky;top:58px;z-index:99}
+.tab{flex:1;padding:11px;border:none;background:transparent;font-family:'Send Flowers',cursive;font-size:1.15rem;color:var(--text-l);cursor:pointer;transition:all .3s;border-bottom:4px solid transparent}
+.tab.on{color:var(--dark);background:linear-gradient(180deg,#fff8fb,transparent);border-bottom:4px solid var(--dark)}
+
+/* LAYOUT */
+.tab-content{display:none;position:relative;z-index:1}
+.tab-content.on{display:block}
+.kitchen-layout{display:grid;grid-template-columns:1fr 300px;gap:14px;padding:14px;min-height:calc(100vh - 120px)}
+
+/* ========== KITCHEN SCENE ========== */
+.scene{border-radius:20px;border:3px solid var(--deep);overflow:hidden;position:relative;min-height:560px;box-shadow:0 8px 32px var(--shadow)}
+
+/* Wall */
+.wall{position:absolute;top:0;left:0;right:0;height:42%;background:linear-gradient(180deg,#fce4f4 0%,#f8d8ec 80%,#f0c8d8 100%)}
+/* Soft warm ceiling glow */
+.ceiling-glow{position:absolute;top:0;left:0;right:0;height:8px;background:linear-gradient(180deg,rgba(255,230,170,0.6),transparent);z-index:3}
+/* Pendant lamp */
+.lamp-cord{position:absolute;top:0;left:50%;width:3px;height:52px;background:linear-gradient(180deg,#b0906a,#c8a882);z-index:4;transform:translateX(-50%)}
+.lamp-shade{position:absolute;top:50px;left:50%;transform:translateX(-50%);width:60px;height:28px;background:linear-gradient(180deg,#f8e8a0,#f0d060);border-radius:50% 50% 30% 30%;box-shadow:0 0 50px 28px rgba(255,210,80,0.28),0 0 120px 60px rgba(255,210,80,0.10);z-index:4}
+.lamp-shade::after{content:'';position:absolute;bottom:-4px;left:50%;transform:translateX(-50%);width:10px;height:10px;background:rgba(255,200,60,0.8);border-radius:50%;box-shadow:0 0 12px 6px rgba(255,200,60,0.5)}
+
+/* Wall tiles area */
+.wall-tiles{position:absolute;top:0;left:0;right:0;height:42%;display:grid;grid-template-columns:repeat(10,1fr);grid-template-rows:repeat(3,1fr);gap:3px;padding:10px 12px 0;z-index:1}
+.wtile{background:linear-gradient(135deg,rgba(255,255,255,0.5),rgba(255,240,248,0.3));border-radius:3px;border:1px solid rgba(232,135,156,0.15)}
+
+/* Wall shelves */
+.shelf{position:absolute;z-index:5;display:flex;align-items:flex-end;gap:6px}
+.shelf-board{background:linear-gradient(180deg,var(--wood),var(--wood-d));height:8px;border-radius:2px 2px 0 0;box-shadow:0 3px 6px rgba(0,0,0,0.15)}
+.shelf-item{font-size:1.1rem;cursor:pointer;transition:transform .2s;filter:drop-shadow(0 2px 3px rgba(0,0,0,0.2))}
+.shelf-item:hover{transform:scale(1.25) translateY(-3px)}
+
+/* Floor / counter area */
+.floor{position:absolute;bottom:0;left:0;right:0;height:58%;background:linear-gradient(180deg,var(--counter),#e8d5b8)}
+.floor-tiles{position:absolute;bottom:0;left:0;right:0;height:100%;display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(4,1fr);gap:2px;opacity:0.3}
+.ftile{background:rgba(200,160,100,0.2);border:1px solid rgba(180,130,80,0.2);border-radius:2px}
+
+/* Counter surface */
+.counter-surface{position:absolute;bottom:50%;left:0;right:0;height:22px;background:linear-gradient(180deg,#e8d8be,var(--wood));border-top:3px solid var(--wood-d);z-index:8}
+.counter-surface::after{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:rgba(255,255,255,0.3);border-radius:2px}
+
+/* =========== APPLIANCES =========== */
+/* Base counter row - everything sits here */
+.counter-row{position:absolute;bottom:50%;left:0;right:0;display:flex;align-items:flex-end;z-index:10;padding:0 12px}
+
+/* Stove */
+.stove{position:relative;width:120px;height:110px;background:linear-gradient(180deg,#c8d0d8,#b0b8c0);border-radius:6px 6px 0 0;border:2px solid #909aaa;cursor:pointer;transition:all .2s;flex-shrink:0}
+.stove:hover{filter:brightness(1.08)}
+.stove-top{position:absolute;top:0;left:0;right:0;height:60%;background:linear-gradient(180deg,#888898,#787888);border-radius:5px 5px 0 0;border-bottom:2px solid #606070}
+.burner{position:absolute;width:28px;height:28px;border-radius:50%;background:radial-gradient(circle,#404050,#505060);border:3px solid #606070;box-shadow:inset 0 2px 4px rgba(0,0,0,0.5)}
+.burner.tl{top:8px;left:10px}.burner.tr{top:8px;right:10px}
+.burner.bl{top:28px;left:10px}.burner.br{top:28px;right:10px}
+.burner.hot{background:radial-gradient(circle,#ff6030,#cc3010);box-shadow:0 0 12px 4px rgba(255,80,20,0.6),inset 0 2px 4px rgba(0,0,0,0.3)}
+.stove-knobs{position:absolute;bottom:0;left:0;right:0;height:40%;background:linear-gradient(180deg,#b0b8c0,#a0a8b0);display:flex;align-items:center;justify-content:space-around;padding:0 6px}
+.knob{width:14px;height:14px;border-radius:50%;background:radial-gradient(circle,#d0d8e0,#9098a0);border:2px solid #808890;cursor:pointer}
+.stove-label{position:absolute;bottom:-18px;left:50%;transform:translateX(-50%);font-size:0.55rem;font-weight:700;color:var(--text-l);white-space:nowrap;background:rgba(255,255,255,0.8);border-radius:6px;padding:1px 5px}
+
+/* Oven (below counter, front-facing door) */
+.oven-front{position:absolute;bottom:0;left:12px;width:120px;height:calc(50% - 22px);background:linear-gradient(180deg,#b0b8c0,#9aa0aa);border:2px solid #808890;border-top:none;z-index:9;cursor:pointer;transition:all .2s}
+.oven-front:hover{filter:brightness(1.08)}
+.oven-window{margin:8px auto 0;width:80px;height:50px;background:radial-gradient(circle at 40% 40%,rgba(100,80,60,0.8),rgba(40,30,20,0.95));border-radius:6px;border:3px solid #606068;box-shadow:inset 0 2px 8px rgba(0,0,0,0.6)}
+.oven-window.baking{background:radial-gradient(circle at 40% 40%,rgba(255,120,40,0.6),rgba(180,60,10,0.8));box-shadow:inset 0 2px 8px rgba(255,80,20,0.4),0 0 15px rgba(255,100,20,0.3)}
+.oven-handle{margin:6px auto 0;width:70px;height:8px;background:linear-gradient(90deg,#c0c8d0,#e0e8f0,#c0c8d0);border-radius:4px;border:1px solid #909aa0}
+.oven-label{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);font-size:0.5rem;font-weight:700;color:rgba(255,255,255,0.7);white-space:nowrap}
+
+/* Fridge-Freezer (tall, right side) */
+.fridge-unit{position:absolute;right:12px;bottom:0;width:90px;height:calc(100% - 20px);z-index:10;display:flex;flex-direction:column}
+.freezer-door{flex:0 0 38%;background:linear-gradient(135deg,#d0dce8,#b8cad8);border:2px solid #8898a8;border-radius:6px 6px 0 0;cursor:pointer;position:relative;transition:all .2s}
+.freezer-door:hover{filter:brightness(1.08)}
+.fridge-door{flex:0 0 62%;background:linear-gradient(135deg,#ccd8e4,#b0c0cc);border:2px solid #8898a8;border-top:none;border-radius:0 0 6px 6px;cursor:pointer;position:relative;transition:all .2s}
+.fridge-door:hover{filter:brightness(1.08)}
+.fridge-handle{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:6px;height:40px;background:linear-gradient(90deg,#c0c8d0,#e0e8f0);border-radius:3px;border:1px solid #90a0a8}
+.freezer-handle{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:6px;height:24px;background:linear-gradient(90deg,#c0c8d0,#e0e8f0);border-radius:3px;border:1px solid #90a0a8}
+.fridge-logo{position:absolute;top:8px;left:50%;transform:translateX(-50%);font-size:1.2rem}
+.freezer-logo{position:absolute;top:6px;left:50%;transform:translateX(-50%);font-size:1rem}
+.door-label{position:absolute;bottom:5px;left:50%;transform:translateX(-50%);font-size:0.5rem;font-weight:700;color:rgba(255,255,255,0.8);white-space:nowrap}
+
+/* Microwave (wall-mounted, above stove) */
+.microwave{position:absolute;background:linear-gradient(180deg,#c8ccd4,#b0b4bc);border-radius:6px;border:2px solid #909098;cursor:pointer;transition:all .2s;z-index:6}
+.microwave:hover{filter:brightness(1.08)}
+.micro-window{background:rgba(20,20,30,0.9);border-radius:4px;border:2px solid #606068}
+.micro-panel{background:linear-gradient(180deg,#a0a4b0,#9098a0);border-radius:0 4px 4px 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+.micro-btn{width:10px;height:6px;background:linear-gradient(180deg,#e0e4ec,#c0c4cc);border-radius:2px;border:1px solid #9098a0}
+
+/* Air fryer */
+.airfryer{position:relative;width:70px;height:80px;background:linear-gradient(135deg,#d0c8c0,#b8b0a8);border-radius:12px 12px 8px 8px;border:2px solid #a09888;cursor:pointer;transition:all .2s;flex-shrink:0}
+.airfryer:hover{transform:scale(1.05) translateY(-3px)}
+.airfryer-top{position:absolute;top:0;left:0;right:0;height:55%;background:linear-gradient(135deg,#c0b8b0,#a8a098);border-radius:10px 10px 0 0;display:flex;align-items:center;justify-content:center}
+.airfryer-basket{width:36px;height:36px;background:radial-gradient(circle,#888078,#605850);border-radius:50%;border:3px solid #807068;display:flex;align-items:center;justify-content:center;font-size:0.7rem}
+.airfryer-body{position:absolute;bottom:0;left:0;right:0;height:45%;background:linear-gradient(135deg,#b8b0a8,#a0988e);border-radius:0 0 6px 6px;display:flex;align-items:center;justify-content:center}
+.airfryer-ctrl{width:20px;height:20px;background:radial-gradient(circle,#e0d8d0,#b0a898);border-radius:50%;border:2px solid #908880}
+
+/* Sink (built-in counter, double basin) */
+.sink-unit{position:absolute;z-index:12;cursor:pointer}
+.sink-counter{background:linear-gradient(180deg,#ddd0b8,#ccc0a0);border-radius:4px;border:2px solid var(--wood-d)}
+.sink-basin{background:linear-gradient(180deg,#c8d8e8,#a8b8c8);border-radius:4px;border:2px solid #8898a0;display:flex;align-items:center;justify-content:center}
+.tap-pole{background:linear-gradient(90deg,#c0c8d0,#e0e8f0,#c0c8d0);border-radius:3px}
+.tap-head{background:linear-gradient(90deg,#b0b8c0,#d0d8e0);border-radius:2px}
+.water-drop{color:#80c0e0;animation:drip 2s ease-in-out infinite;font-size:0.7rem}
+@keyframes drip{0%,100%{opacity:0;transform:translateY(0)}50%{opacity:1;transform:translateY(6px)}}
+
+/* Cupboards above counter */
+.upper-cabs{position:absolute;top:42%;left:0;right:110px;display:flex;gap:0;z-index:7;height:0} /* anchor */
+.cab{background:linear-gradient(180deg,#d4a870,#c09060);border:2px solid var(--wood-d);border-radius:4px 4px 0 0;cursor:pointer;position:absolute;top:-88px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;transition:all .2s;padding:6px 4px}
+.cab:hover{filter:brightness(1.1);transform:translateY(-3px)}
+.cab-handle{width:30px;height:5px;background:linear-gradient(90deg,#b07840,#e0b060,#b07840);border-radius:3px;box-shadow:0 1px 3px rgba(0,0,0,0.3)}
+.cab-icon{font-size:1.1rem}
+.cab-label{font-size:0.48rem;font-weight:700;color:rgba(255,255,255,0.9);text-align:center}
+
+/* Cutlery drawer */
+.cutlery-drawer{position:absolute;bottom:0;z-index:13;cursor:pointer;transition:all .2s}
+.cutlery-drawer:hover{transform:translateY(-2px)}
+.drawer-face{background:linear-gradient(180deg,var(--wood),var(--wood-d));border:2px solid var(--wood-d);border-radius:3px;display:flex;align-items:center;justify-content:center}
+.drawer-pull{width:28px;height:5px;background:linear-gradient(90deg,#b07840,#f0c060,#b07840);border-radius:3px;box-shadow:0 2px 4px rgba(0,0,0,0.3)}
+
+/* Pots/pans rack on wall */
+.pan-rack{position:absolute;z-index:6}
+.rack-rod{background:linear-gradient(90deg,#c0a880,#e0c898,#c0a880);border-radius:3px}
+.pan-hook{position:absolute;cursor:pointer;font-size:1.6rem;transition:all .2s;filter:drop-shadow(0 2px 4px rgba(0,0,0,0.25))}
+.pan-hook:hover{transform:scale(1.15) translateY(-4px)}
+.pan-hook.used{opacity:0.3;filter:grayscale(1)}
+
+/* Cutting board */
+.cut-board{position:absolute;z-index:13;cursor:pointer;transition:all .2s}
+.cut-board:hover{transform:scale(1.06)}
+.board-face{background:linear-gradient(135deg,#c89860,#a07040);border-radius:6px;border:2px solid #906030;position:relative}
+.board-grain{position:absolute;top:4px;left:8px;right:8px;bottom:4px;border-top:1px solid rgba(255,255,255,0.15);border-bottom:1px solid rgba(0,0,0,0.1)}
+
+/* Basket */
+.basket{position:absolute;z-index:13;cursor:pointer;transition:all .2s}
+.basket:hover{transform:scale(1.06)}
+
+/* Sink dirty items */
+.sink-item{font-size:1.1rem;display:inline-block;animation:sinkFloat 2s ease-in-out infinite}
+@keyframes sinkFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+
+/* =========== ASMR PANEL =========== */
+.asmr-panel{background:linear-gradient(180deg,#fff8fb,#ffeff7);border-radius:20px;border:3px solid var(--deep);padding:14px;display:flex;flex-direction:column;align-items:center;gap:10px;box-shadow:0 8px 28px var(--shadow);position:sticky;top:130px;height:fit-content;max-height:calc(100vh - 150px);overflow-y:auto}
+.yuki-title{font-family:'Send Flowers',cursive;font-size:1.3rem;color:var(--dark)}
+
+/* Sound wave */
+.wave{display:flex;gap:3px;align-items:center;justify-content:center;height:22px}
+.wbar{width:4px;background:var(--deep);border-radius:2px;animation:wdance .7s ease-in-out infinite}
+.wbar:nth-child(2){animation-delay:.1s}.wbar:nth-child(3){animation-delay:.2s}.wbar:nth-child(4){animation-delay:.3s}.wbar:nth-child(5){animation-delay:.15s}
+@keyframes wdance{0%,100%{height:4px}50%{height:18px}}
+
+/* Chibi */
+.chibi-wrap{display:flex;flex-direction:column;align-items:center;position:relative}
+.chibi-face{width:96px;height:96px;background:linear-gradient(135deg,#fde8d0,#fdd0b8);border-radius:45% 45% 48% 48%;border:3px solid #f0a880;position:relative;display:flex;align-items:center;justify-content:center;flex-direction:column;box-shadow:0 4px 14px rgba(240,150,100,0.25);transition:all .3s}
+.chibi-hair{position:absolute;top:-14px;left:-6px;right:-6px;height:38px;background:linear-gradient(135deg,#4a1a0a,#7a3820);border-radius:50% 50% 0 0;z-index:-1}
+.chibi-hair::before{content:'';position:absolute;width:28px;height:38px;top:4px;left:-8px;background:linear-gradient(135deg,#4a1a0a,#7a3820);border-radius:50%}
+.chibi-hair::after{content:'';position:absolute;width:28px;height:38px;top:4px;right:-8px;background:linear-gradient(135deg,#4a1a0a,#7a3820);border-radius:50%}
+.chibi-eyes{font-size:1.3rem;letter-spacing:8px;margin-top:10px;line-height:1;transition:all .2s}
+.chibi-mouth{font-size:.95rem;margin-top:2px;transition:all .2s}
+.chibi-blush{position:absolute;bottom:20px;width:100%;display:flex;justify-content:space-between;padding:0 8px}
+.blush{width:16px;height:9px;background:rgba(255,120,120,0.45);border-radius:50%}
+.chibi-body{font-size:5.5rem;line-height:1;margin-top:-6px;transition:all .3s;animation:float 3s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes chomp{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+.chomping{animation:chomp .3s ease-in-out 3!important}
+
+/* Kaomoji bubble */
+.kao{background:white;border:2px solid var(--pink);border-radius:16px;padding:9px 14px;text-align:center;font-family:'Send Flowers',cursive;font-size:1.05rem;min-height:48px;display:flex;align-items:center;justify-content:center;width:100%;transition:all .3s;box-shadow:inset 0 2px 6px rgba(247,197,213,0.3);line-height:1.3}
+
+/* Food grid */
+.food-title{font-size:.72rem;font-weight:800;color:var(--dark);text-align:center}
+.food-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;width:100%}
+.food-btn{background:white;border:2px solid var(--pink);border-radius:11px;padding:5px;text-align:center;cursor:pointer;transition:all .2s;font-size:1.3rem;position:relative}
+.food-btn:hover{transform:scale(1.15);border-color:var(--deep);background:var(--light)}
+.food-btn:active{transform:scale(.9)}
+.food-btn .lk{position:absolute;top:1px;right:2px;font-size:.55rem}
+
+/* Merit toast */
+.toast{position:fixed;top:74px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,var(--gold-l),#ffe066);border:2px solid var(--gold);border-radius:20px;padding:7px 18px;font-weight:800;color:#6a4a00;z-index:1000;opacity:0;transition:opacity .3s;pointer-events:none;box-shadow:0 4px 16px rgba(240,192,96,0.5);white-space:nowrap}
+.toast.show{opacity:1}
+
+/* Modals */
+.overlay{position:fixed;inset:0;background:rgba(70,40,60,0.5);z-index:200;display:none;align-items:center;justify-content:center;backdrop-filter:blur(5px)}
+.overlay.show{display:flex}
+.mbox{background:linear-gradient(180deg,#fff8fb,#fff0f7);border-radius:22px;border:3px solid var(--deep);padding:22px;max-width:380px;width:92%;max-height:82vh;overflow-y:auto;box-shadow:0 18px 50px rgba(196,92,122,0.28);animation:mpop .3s ease-out;position:relative}
+@keyframes mpop{0%{transform:scale(.82);opacity:0}100%{transform:scale(1);opacity:1}}
+.mtitle{font-family:'Send Flowers',cursive;font-size:1.75rem;color:var(--dark);text-align:center;margin-bottom:14px}
+.mclose{position:absolute;top:10px;right:14px;background:none;border:none;font-size:1.4rem;cursor:pointer;color:var(--dark)}
+
+/* Recipe card */
+.rcard{background:white;border-radius:14px;border:2px solid var(--pink);padding:13px;margin-bottom:10px}
+.rcard-title{font-family:'Send Flowers',cursive;font-size:1.2rem;color:var(--dark);margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:6px}
+.chip{background:var(--petal);border-radius:12px;padding:2px 9px;font-size:.72rem;font-weight:700;color:var(--dark)}
+.rmerits{font-size:.7rem;color:#6a4800;font-weight:700;margin-bottom:8px}
+.cook-btn{width:100%;background:linear-gradient(135deg,var(--deep),var(--dark));border:none;border-radius:14px;padding:9px;color:white;font-family:'Send Flowers',cursive;font-size:1.25rem;cursor:pointer;transition:all .2s}
+.cook-btn:hover{transform:scale(1.03);box-shadow:0 4px 14px var(--shadow)}
+.cook-btn:disabled{opacity:.6;cursor:not-allowed;transform:none}
+
+/* Cupboard modal items */
+.cab-grid{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;padding:10px}
+.cab-item{text-align:center;cursor:pointer;transition:transform .2s;padding:8px;border-radius:12px;border:2px solid transparent}
+.cab-item:hover{transform:scale(1.2);border-color:var(--pink);background:var(--light)}
+
+/* STEP progress */
+.step-row{display:flex;align-items:flex-start;gap:8px;padding:7px 0;border-bottom:1px solid var(--petal)}
+.step-num{background:var(--deep);color:white;border-radius:50%;width:22px;height:22px;display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:800;flex-shrink:0;margin-top:2px}
+.step-text{font-size:.82rem;color:var(--text);line-height:1.4}
+.step-row.done .step-num{background:var(--green)}
+.step-row.active{background:linear-gradient(90deg,var(--petal),transparent);border-radius:8px;padding:7px 8px}
+
+/* Particle */
+.particle{position:fixed;pointer-events:none;font-size:1.2rem;animation:pfly 1s ease-out forwards;z-index:500}
+@keyframes pfly{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--tx),var(--ty)) scale(.4)}}
+
+/* Sound burst */
+.sburst{position:absolute;top:-22px;left:50%;transform:translateX(-50%);background:var(--pink);border-radius:20px;padding:2px 8px;font-size:.58rem;font-weight:800;color:var(--dark);white-space:nowrap;opacity:0;animation:spop 1.6s ease-out forwards;pointer-events:none;z-index:20}
+@keyframes spop{0%{opacity:0;transform:translateX(-50%) translateY(0)}20%{opacity:1}80%{opacity:1}100%{opacity:0;transform:translateX(-50%) translateY(-22px)}}
+
+/* Scrollbar */
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:var(--petal);border-radius:10px}::-webkit-scrollbar-thumb{background:var(--deep);border-radius:10px}
+
+/* DECOR TAB */
+.decor-layout{display:grid;grid-template-columns:1fr 290px;gap:14px;padding:14px}
+.decor-room{border-radius:20px;border:3px solid var(--deep);min-height:500px;position:relative;overflow:hidden;box-shadow:0 8px 28px var(--shadow);background:linear-gradient(180deg,#fce8f5 0%,#f5d8ec 40%,#ede0c8 40%)}
+.placed-item{position:absolute;font-size:2rem;cursor:move;user-select:none;filter:drop-shadow(0 2px 4px rgba(0,0,0,0.18))}
+.placed-item:hover{transform:scale(1.12)}
+.dshop{background:linear-gradient(180deg,#fff8fb,#fff0f7);border-radius:20px;border:3px solid var(--deep);padding:14px;box-shadow:0 8px 28px var(--shadow);overflow-y:auto;max-height:calc(100vh-150px)}
+.dsec-title{font-family:'Send Flowers',cursive;font-size:1.1rem;color:var(--dark);margin-bottom:8px;padding-bottom:3px;border-bottom:2px solid var(--pink)}
+.dsec{margin-bottom:14px}
+.sgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.sitem{background:white;border:2px solid var(--pink);border-radius:13px;padding:7px;text-align:center;cursor:pointer;transition:all .2s}
+.sitem:hover{border-color:var(--deep);transform:scale(1.05)}
+.sitem.owned{border-color:var(--green);background:var(--mint)}
+.semoji{font-size:1.5rem}.sname{font-size:.58rem;font-weight:700;color:var(--text);margin-top:2px}.sprice{font-size:.58rem;font-weight:800;background:var(--gold-l);color:#6a4800;border-radius:8px;padding:1px 4px;margin-top:2px}
+.sprice.free{background:var(--petal);color:var(--dark)}
+.outfit-row{display:flex;gap:7px;flex-wrap:wrap}
+.obtn{background:white;border:2px solid var(--pink);border-radius:11px;padding:5px 9px;font-family:inherit;font-size:.72rem;font-weight:700;cursor:pointer;transition:all .2s;color:var(--text)}
+.obtn.on{border-color:var(--deep);background:var(--petal);color:var(--dark)}
+@media(max-width:680px){.kitchen-layout,.decor-layout{grid-template-columns:1fr}.asmr-panel{position:static;max-height:none}.hdr-title{font-size:1.5rem}.merits{font-size:.92rem;padding:4px 11px}}
+</style>
+</head>
+<body>
+<div class="petal-bg" id="petalBg"></div>
+<div class="toast" id="toast"></div>
+
+<header class="hdr">
+  <div style="display:flex;align-items:center;gap:9px;min-width:0">
+    <a href="/" title="All of Neeksha's apps" style="text-decoration:none;font-size:1.35rem;line-height:1;flex-shrink:0">🏠</a>
+    <div class="hdr-title">🌸 Sakura Kitchen ASMR</div>
+  </div>
+  <div class="merits" onclick="showMeritsInfo()">🌸 <span id="mc">50</span> Merits</div>
+</header>
+<div class="tabs">
+  <button class="tab on" onclick="switchTab('k',this)">🍳 Kitchen</button>
+  <button class="tab" onclick="switchTab('d',this)">🎀 Decor</button>
+</div>
+
+<!-- ===== KITCHEN TAB ===== -->
+<div class="tab-content on" id="k-tab">
+<div class="kitchen-layout">
+
+  <!-- SCENE -->
+  <div class="scene" id="kitchenScene">
+    <!-- WALL -->
+    <div class="wall">
+      <div class="wall-tiles" id="wallTiles"></div>
+    </div>
+    <div class="ceiling-glow"></div>
+    <div class="lamp-cord"></div>
+    <div class="lamp-shade"></div>
+
+    <!-- UPPER CUPBOARDS (absolute positioned) -->
+    <!-- cab 1: Snacks -->
+    <div class="cab" style="left:140px;width:72px;height:78px" onclick="openCab('snacks','🍬 Snacks')">
+      <div class="cab-icon">🍬</div><div class="cab-label">Snacks</div><div class="cab-handle"></div>
+    </div>
+    <!-- cab 2: Spices -->
+    <div class="cab" style="left:216px;width:72px;height:78px" onclick="openCab('spices','🧂 Spices')">
+      <div class="cab-icon">🧂</div><div class="cab-label">Spices</div><div class="cab-handle"></div>
+    </div>
+    <!-- cab 3: Baking -->
+    <div class="cab" style="left:292px;width:72px;height:78px" onclick="openCab('baking','🧁 Baking')">
+      <div class="cab-icon">🧁</div><div class="cab-label">Baking</div><div class="cab-handle"></div>
+    </div>
+    <!-- cab 4: Drinks -->
+    <div class="cab" style="left:368px;width:72px;height:78px" onclick="openCab('drinks','🧃 Drinks')">
+      <div class="cab-icon">🧃</div><div class="cab-label">Drinks</div><div class="cab-handle"></div>
+    </div>
+
+    <!-- MICROWAVE (above stove, wall-mounted) -->
+    <div class="microwave" style="left:12px;top:22%;width:116px;height:56px;display:flex;gap:0" onclick="useApp(this,'microwave')">
+      <div class="micro-window" style="flex:1;margin:5px 0 5px 5px;position:relative">
+        <div id="microDisplay" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:rgba(80,255,80,0.7);font-size:.55rem;font-weight:700">00:00</div>
+      </div>
+      <div class="micro-panel" style="width:28px">
+        <div class="micro-btn"></div><div class="micro-btn"></div><div class="micro-btn"></div>
+      </div>
+      <span class="sburst" style="display:none"></span>
+    </div>
+    <div style="position:absolute;left:12px;top:calc(22% - 10px);font-size:.48rem;font-weight:700;color:var(--text-l);z-index:7">Microwave</div>
+
+    <!-- PAN RACK (wall shelf, right of microwave) -->
+    <div class="pan-rack" style="left:136px;top:calc(42% - 62px);z-index:6">
+      <div class="rack-rod" style="width:310px;height:8px;position:relative">
+        <!-- hooks -->
+        <div class="pan-hook" id="hook-pot" style="left:10px;top:8px" onclick="useApp(this,'pot')" title="Pot">🫕</div>
+        <div class="pan-hook" id="hook-pan" style="left:60px;top:8px" onclick="useApp(this,'pan')" title="Pan">🍳</div>
+        <div class="pan-hook" id="hook-pan2" style="left:110px;top:8px" onclick="useApp(this,'pan2')" title="Frying Pan">🥘</div>
+        <div class="pan-hook" id="hook-ladle" style="left:165px;top:10px" onclick="useApp(this,'ladle')" title="Ladle">🥄</div>
+        <div class="pan-hook" id="hook-whisk" style="left:210px;top:10px" onclick="useApp(this,'whisk')" title="Whisk">🍴</div>
+        <div class="pan-hook" id="hook-bowl" style="left:258px;top:8px" onclick="useApp(this,'bowl')" title="Bowl">🥣</div>
+      </div>
+    </div>
+
+    <!-- COUNTER SURFACE -->
+    <div class="counter-surface" style="bottom:58%;left:0;right:0;height:20px;position:absolute;z-index:8;background:linear-gradient(180deg,#ede0cc,#c8956a);border-top:3px solid #a07050"></div>
+
+    <!-- STOVE (left, on counter) -->
+    <div style="position:absolute;bottom:58%;left:12px;z-index:10">
+      <div class="stove" onclick="useApp(this,'stove')">
+        <div class="stove-top">
+          <div class="burner tl" id="burnerTL"></div>
+          <div class="burner tr" id="burnerTR"></div>
+          <div class="burner bl" id="burnerBL"></div>
+          <div class="burner br" id="burnerBR"></div>
+        </div>
+        <div class="stove-knobs">
+          <div class="knob"></div><div class="knob"></div><div class="knob"></div><div class="knob"></div>
+        </div>
+      </div>
+      <div style="font-size:.5rem;font-weight:700;color:var(--text-l);text-align:center;margin-top:3px">Stove</div>
+    </div>
+
+    <!-- AIR FRYER (next to stove) -->
+    <div style="position:absolute;bottom:58%;left:138px;z-index:10" onclick="useApp(this,'airfryer')">
+      <div class="airfryer">
+        <div class="airfryer-top"><div class="airfryer-basket">🌀</div></div>
+        <div class="airfryer-body"><div class="airfryer-ctrl"></div></div>
+      </div>
+      <div style="font-size:.5rem;font-weight:700;color:var(--text-l);text-align:center;margin-top:3px">Air Fryer</div>
+    </div>
+
+    <!-- CUTTING BOARD (counter, centre) -->
+    <div class="cut-board" style="bottom:58%;left:220px;z-index:12" onclick="openCuttingBoard()">
+      <div class="board-face" style="width:120px;height:60px;display:flex;align-items:center;justify-content:center;flex-direction:column">
+        <div class="board-grain"></div>
+        <span style="font-size:1.1rem">🔪</span>
+        <div id="boardIngredient" style="font-size:1rem;min-height:1.2rem"></div>
+        <div style="font-size:.48rem;font-weight:700;color:rgba(255,255,255,0.85)">Cutting Board</div>
+      </div>
+    </div>
+
+    <!-- SINK (counter, right area) -->
+    <div class="sink-unit" style="bottom:50%;right:108px;z-index:12" onclick="useSink()">
+      <div class="sink-counter" style="width:110px;height:20px;position:relative">
+        <!-- tap pole -->
+        <div class="tap-pole" style="position:absolute;top:-32px;left:50%;transform:translateX(-50%);width:6px;height:36px"></div>
+        <div class="tap-head" style="position:absolute;top:-36px;left:50%;transform:translateX(-50%);width:22px;height:8px"></div>
+        <div class="water-drop" style="position:absolute;top:-14px;left:50%;transform:translateX(-50%)">💧</div>
+      </div>
+      <!-- basins -->
+      <div style="display:flex;gap:3px">
+        <div class="sink-basin" style="width:52px;height:36px;position:relative" id="basin1">
+          <div id="sinkItems1" style="font-size:.7rem;text-align:center"></div>
+        </div>
+        <div class="sink-basin" style="width:52px;height:36px" id="basin2">
+          <div id="sinkItems2" style="font-size:.7rem;text-align:center"></div>
+        </div>
+      </div>
+      <div style="font-size:.48rem;font-weight:700;color:var(--text-l);text-align:center;margin-top:2px">Sink</div>
+    </div>
+
+    <!-- BASKET (counter) -->
+    <div class="basket" style="bottom:61%;right:112px;z-index:14" onclick="openBasket()">
+      <div style="background:linear-gradient(135deg,#e8c880,#d0a850);border-radius:10px;border:2px solid #b08030;padding:5px 9px;text-align:center">
+        <div style="font-size:1.6rem">🧺</div>
+        <div style="font-size:.48rem;font-weight:700;color:rgba(80,50,0,.9)">Basket</div>
+        <div id="basketCount" style="font-size:.55rem;color:#7a5000;font-weight:800">empty</div>
+      </div>
+    </div>
+
+    <!-- OVEN (built-in below counter, left) -->
+    <div class="oven-front" id="ovenFront" onclick="useApp(this,'oven')" style="left:12px;width:120px">
+      <div class="oven-window" id="ovenWindow"></div>
+      <div class="oven-handle"></div>
+      <div class="oven-label">Oven</div>
+    </div>
+
+    <!-- CUTLERY DRAWER (below counter, center) -->
+    <div class="cutlery-drawer" style="bottom:0;left:150px" onclick="openCab('cutlery','🍴 Cutlery')">
+      <div class="drawer-face" style="width:120px;height:28px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:3px">
+        <div class="drawer-pull"></div>
+        <div style="font-size:.5rem;font-weight:700;color:rgba(255,255,255,0.85)">Cutlery Drawer</div>
+      </div>
+    </div>
+
+    <!-- EXTRA DRAWER (beside cutlery) -->
+    <div class="cutlery-drawer" style="bottom:0;left:278px" onclick="openCab('misc','🥄 Utensils')">
+      <div class="drawer-face" style="width:100px;height:28px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:3px">
+        <div class="drawer-pull"></div>
+        <div style="font-size:.5rem;font-weight:700;color:rgba(255,255,255,0.85)">Utensils</div>
+      </div>
+    </div>
+
+    <!-- FRIDGE-FREEZER (right wall, tall) -->
+    <div class="fridge-unit" style="right:12px;bottom:0;width:88px;height:calc(100% - 24px);z-index:10;display:flex;flex-direction:column">
+      <div class="freezer-door" onclick="useApp(this,'freezer')" style="flex:0 0 35%;position:relative;border-radius:6px 6px 0 0;border:2px solid #8898a8;background:linear-gradient(135deg,#d0dce8,#b8cad8)">
+        <div style="position:absolute;top:8px;left:50%;transform:translateX(-50%);font-size:1.1rem">❄️</div>
+        <div class="freezer-handle" style="position:absolute;right:7px;top:50%;transform:translateY(-50%);width:6px;height:22px;background:linear-gradient(90deg,#c0c8d0,#e8f0f8);border-radius:3px"></div>
+        <div style="position:absolute;bottom:5px;left:50%;transform:translateX(-50%);font-size:.46rem;font-weight:700;color:rgba(255,255,255,.85);white-space:nowrap">Freezer</div>
+      </div>
+      <div class="fridge-door" onclick="useApp(this,'fridge')" style="flex:1;position:relative;border:2px solid #8898a8;border-top:1px solid #a0b0be;border-radius:0 0 6px 6px;background:linear-gradient(135deg,#ccd8e4,#b0c2ce)">
+        <div style="position:absolute;top:10px;left:50%;transform:translateX(-50%);font-size:1.4rem">🧊</div>
+        <div class="fridge-handle" style="position:absolute;right:7px;top:50%;transform:translateY(-50%);width:6px;height:38px;background:linear-gradient(90deg,#c0c8d0,#e8f0f8);border-radius:3px"></div>
+        <div style="position:absolute;bottom:6px;left:50%;transform:translateX(-50%);font-size:.46rem;font-weight:700;color:rgba(255,255,255,.85);white-space:nowrap">Fridge</div>
+      </div>
+    </div>
+
+    <!-- FLOOR TILES -->
+    <div style="position:absolute;bottom:0;left:0;right:0;height:58%;z-index:1;opacity:.18">
+      <div class="floor-tiles" id="floorTiles"></div>
+    </div>
+
+    <!-- WINDOW / decoration on wall -->
+    <div style="position:absolute;top:6%;right:108px;width:60px;height:70px;background:linear-gradient(135deg,#d0eaf8,#e8f4fc);border:3px solid #a8c0d0;border-radius:4px;z-index:5;box-shadow:inset 0 0 12px rgba(180,220,255,0.5)">
+      <div style="position:absolute;top:50%;left:0;right:0;height:2px;background:rgba(150,180,200,.5)"></div>
+      <div style="position:absolute;top:0;bottom:0;left:50%;width:2px;background:rgba(150,180,200,.5)"></div>
+      <div style="position:absolute;bottom:-14px;left:50%;transform:translateX(-50%);font-size:.9rem">🌸</div>
+    </div>
+
+    <!-- Small wall shelf with decorations -->
+    <div style="position:absolute;top:14%;right:110px;z-index:6">
+      <div style="background:linear-gradient(180deg,var(--wood),var(--wood-d));height:6px;width:80px;border-radius:2px;box-shadow:0 2px 4px rgba(0,0,0,.2)"></div>
+      <div style="display:flex;gap:6px;margin-top:2px">
+        <span style="font-size:1rem;cursor:pointer" onclick="showBurst(this,'✨ pretty~')" title="Plant">🪴</span>
+        <span style="font-size:1rem;cursor:pointer" onclick="showBurst(this,'🌸 kawaii~')" title="Teapot">🫖</span>
+        <span style="font-size:1rem;cursor:pointer" onclick="showBurst(this,'💕 cozy~')" title="Candle">🕯️</span>
+      </div>
+    </div>
+
+  </div><!-- end scene -->
+
+  <!-- ASMR GIRL PANEL -->
+  <div class="asmr-panel">
+    <div class="yuki-title">✨ Yuki-chan</div>
+    <div class="wave"><div class="wbar" style="height:5px"></div><div class="wbar" style="height:13px"></div><div class="wbar" style="height:18px"></div><div class="wbar" style="height:13px"></div><div class="wbar" style="height:5px"></div></div>
+    <div class="chibi-wrap">
+      <div class="chibi-face" id="chibiFace">
+        <div class="chibi-hair"></div>
+        <div class="chibi-eyes" id="chibiEyes">◕ ◕</div>
+        <div class="chibi-mouth" id="chibiMouth">ω</div>
+        <div class="chibi-blush"><div class="blush"></div><div class="blush"></div></div>
+      </div>
+      <div class="chibi-body" id="chibiBody">👘</div>
+    </div>
+    <div class="kao" id="kao">(◕‿◕✿) Welcome~ tap anything to start!</div>
+    <div style="width:100%">
+      <div class="food-title" style="margin-bottom:6px">🍽️ Feed Yuki-chan!</div>
+      <div class="food-grid" id="foodGrid"></div>
+    </div>
+
+    <!-- Recipe book -->
+    <div onclick="openRecipeBook()" style="width:100%;background:linear-gradient(135deg,#f8d890,#f0c060);border:2px solid var(--gold);border-radius:14px;padding:9px 12px;cursor:pointer;display:flex;align-items:center;gap:8px;box-shadow:0 3px 12px rgba(240,192,96,.35);transition:all .2s" onmouseenter="this.style.transform='translateX(5px)'" onmouseleave="this.style.transform='translateX(0)'">
+      <span style="font-size:1.5rem">📖</span>
+      <div>
+        <div style="font-family:'Send Flowers',cursive;font-size:1.15rem;color:#5a3800">✨ Recipe Book</div>
+        <div style="font-size:.6rem;color:#7a5000">Open and tap Cook! to start</div>
+      </div>
+      <span style="margin-left:auto;color:#7a5000">→</span>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<!-- ===== DECOR TAB ===== -->
+<div class="tab-content" id="d-tab">
+<div class="decor-layout">
+  <div class="decor-room" id="decorRoom">
+    <div id="decorWall" style="position:absolute;top:0;left:0;right:0;height:40%;background:linear-gradient(180deg,#fce8f5,#f5d5e8)"></div>
+    <div style="position:absolute;bottom:0;left:0;right:0;height:60%;background:linear-gradient(180deg,#f0e0c0,#e8d0a8)"></div>
+    <div style="position:absolute;bottom:90px;left:50%;transform:translateX(-50%);text-align:center">
+      <div class="kao" id="decorKao" style="white-space:nowrap;margin-bottom:4px">(◕‿◕✿) So pretty here~!</div>
+      <div id="decorBody" style="font-size:3.5rem">👘</div>
+    </div>
+    <div id="placedItems"></div>
+  </div>
+  <div class="dshop">
+    <div style="font-family:'Send Flowers',cursive;font-size:1.3rem;color:var(--dark);text-align:center;margin-bottom:10px">🛍️ Decor Shop</div>
+    <div class="dsec"><div class="dsec-title">🐾 Tanghulu Pals</div><div class="sgrid" id="petsGrid"></div></div>
+    <div class="dsec"><div class="dsec-title">👗 Yuki Outfits</div><div class="outfit-row" id="outfitsGrid"></div></div>
+    <div class="dsec"><div class="dsec-title">🪑 Tables & Lights</div><div class="sgrid" id="furnGrid"></div></div>
+    <div class="dsec"><div class="dsec-title">🌸 Decorations</div><div class="sgrid" id="decorGrid"></div></div>
+    <div class="dsec"><div class="dsec-title">🎨 Wall Colors</div><div style="display:flex;gap:8px;flex-wrap:wrap" id="wallGrid"></div></div>
+  </div>
+</div>
+</div>
+
+<!-- MODALS -->
+<div class="overlay" id="recipeMod"><div class="mbox"><button class="mclose" onclick="closeM('recipeMod')">✕</button><div class="mtitle">📖 Recipe Book</div><div id="recipeList"></div></div></div>
+<div class="overlay" id="cookMod"><div class="mbox" style="text-align:center"><button class="mclose" onclick="closeM('cookMod')">✕</button><div class="mtitle" id="cookTitle">Cooking~</div><div style="font-size:3rem;margin:12px 0" id="cookEmoji">🍳</div><div style="font-size:.85rem;color:var(--text-l);margin-bottom:12px" id="cookIngList"></div><div id="cookSteps"></div><button class="cook-btn" id="cookGo" onclick="startCooking()" style="margin-top:14px">🔥 Cook!</button></div></div>
+<div class="overlay" id="cabMod"><div class="mbox"><button class="mclose" onclick="closeM('cabMod')">✕</button><div class="mtitle" id="cabTitle">Cupboard</div><div class="cab-grid" id="cabItems"></div></div></div>
+<div class="overlay" id="chopMod"><div class="mbox" style="text-align:center"><button class="mclose" onclick="closeM('chopMod')">✕</button><div class="mtitle">🔪 Cutting Board</div><div style="font-size:.85rem;color:var(--text-l);margin-bottom:12px">Pick something to chop!</div><div id="chopItems" style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center"></div></div></div>
+<div class="overlay" id="basketMod"><div class="mbox"><button class="mclose" onclick="closeM('basketMod')">✕</button><div class="mtitle">🧺 My Basket</div><div id="basketContents"></div></div></div>
+
+<script>
+// ===== STATE =====
+let merits = 50;
+let currentRecipe = null;
+let currentOutfit = '👘';
+let ownedItems = new Set(['pet_cat','pet_dog','pet_bunny','decor_flower','decor_sakura','wall_pink','furn_chair','furn_lantern']);
+let basketItems = [];
+let sinkDirty = [];
+let usedItems = new Set(); // track what's been used
+let cookStep = 0;
+let cookTimer = null;
+
+// ===== AUDIO ENGINE — real ASMR sounds =====
+let AC = null;
+function ac(){if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();return AC;}
+
+// White noise generator
+function noise(dur,freq=2000,gain=0.25){
+  try{const c=ac(),b=c.createBuffer(1,c.sampleRate*dur,c.sampleRate),d=b.getChannelData(0);
+  for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1);
+  const s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();
+  f.type='bandpass';f.frequency.value=freq;f.Q.value=0.8;
+  g.gain.setValueAtTime(gain,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+dur);
+  s.buffer=b;s.connect(f);f.connect(g);g.connect(c.destination);s.start();s.stop(c.currentTime+dur);}catch(e){}
+}
+
+// Tone
+function tone(hz,dur,type='sine',gn=0.2,delay=0){
+  try{const c=ac(),o=c.createOscillator(),g=c.createGain();
+  o.connect(g);g.connect(c.destination);o.type=type;o.frequency.value=hz;
+  const t=c.currentTime+delay;
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(gn,t+0.01);g.gain.exponentialRampToValueAtTime(.001,t+dur);
+  o.start(t);o.stop(t+dur);}catch(e){}
+}
+
+// ASMR sizzle — oil sizzle
+function sndSizzle(){noise(1.8,3500,0.18);noise(1.8,5000,0.08);setTimeout(()=>noise(0.6,2800,0.12),800);}
+
+// ASMR chop — woody thud with high transient
+function sndChop(times=3){
+  for(let i=0;i<times;i++){
+    setTimeout(()=>{
+      noise(0.06,800,0.3);
+      tone(180,0.05,'square',0.15);
+    },i*160);
+  }
+}
+
+// ASMR bubbling water
+function sndBubble(){
+  for(let i=0;i<8;i++){
+    setTimeout(()=>{
+      tone(400+Math.random()*200,0.08,'sine',0.08);
+      noise(0.08,1200,0.05);
+    },i*140+Math.random()*60);
+  }
+}
+
+// ASMR fridge hum + cold whoosh
+function sndFridge(){
+  noise(0.8,60,0.15); // hum
+  setTimeout(()=>noise(0.5,400,0.10),200); // whoosh
+}
+
+// ASMR microwave — electric hum then ding
+function sndMicrowave(){
+  noise(1.5,120,0.12); // magnetron hum
+  setTimeout(()=>{tone(880,0.25,'sine',0.25);setTimeout(()=>tone(1100,0.2,'sine',0.2),280);},1600);
+}
+
+// ASMR air fryer — fan whirring
+function sndAirFryer(){
+  noise(1.5,80,0.18);
+  for(let i=0;i<6;i++)setTimeout(()=>noise(0.1,3000,0.04),i*250);
+}
+
+// ASMR oven — warm whoosh
+function sndOven(){noise(0.6,200,0.15);setTimeout(()=>noise(0.4,600,0.08),400);}
+
+// ASMR water running
+function sndWater(){
+  for(let i=0;i<12;i++)setTimeout(()=>noise(0.15,1800+Math.random()*400,0.06+Math.random()*.04),i*120);
+}
+
+// ASMR tapping / clink
+function sndClink(n=2){for(let i=0;i<n;i++)setTimeout(()=>tone(900+Math.random()*200,0.3,'sine',0.15),i*200);}
+
+// ASMR eating / nom
+function sndNom(){
+  noise(0.06,600,0.08);
+  setTimeout(()=>noise(0.05,500,0.07),120);
+  setTimeout(()=>noise(0.04,700,0.06),220);
+  tone(300,0.08,'triangle',0.06,0.05);
+}
+
+// ASMR magic ding (success)
+function sndDing(){
+  [660,880,1100,1320].forEach((f,i)=>tone(f,.4,'sine',.18,i*.12));
+}
+
+// ASMR page turn
+function sndPageTurn(){noise(0.2,5000,0.12);setTimeout(()=>noise(0.15,4000,0.08),180);}
+
+// ===== PETALS =====
+function spawnPetals(){
+  const bg=document.getElementById('petalBg'),p=['🌸','🌺','✿','❀'];
+  for(let i=0;i<18;i++){
+    const el=document.createElement('div');el.className='petal';
+    el.textContent=p[Math.floor(Math.random()*p.length)];
+    el.style.cssText=`left:${Math.random()*100}%;font-size:${12+Math.random()*14}px;animation-duration:${9+Math.random()*14}s;animation-delay:${Math.random()*12}s`;
+    bg.appendChild(el);
+  }
+}
+
+// ===== WALL & FLOOR TILES =====
+function buildTiles(){
+  const wt=document.getElementById('wallTiles');
+  for(let i=0;i<30;i++){const d=document.createElement('div');d.className='wtile';wt.appendChild(d);}
+  const ft=document.getElementById('floorTiles');
+  for(let i=0;i<24;i++){const d=document.createElement('div');d.className='ftile';ft.appendChild(d);}
+}
+
+// ===== MERITS =====
+function addMerits(n,reason){
+  merits+=n;document.getElementById('mc').textContent=merits;
+  const t=document.getElementById('toast');
+  t.textContent=`🌸 +${n} Merit${n>1?'s':''}! (${reason})`;
+  t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),2200);
+  tone(660,.15,'sine',.1);setTimeout(()=>tone(880,.15,'sine',.1),160);
+}
+function spendMerits(n){if(merits>=n){merits-=n;document.getElementById('mc').textContent=merits;return true;}return false;}
+function showMeritsInfo(){alert(`🌸 ${merits} Sakura Starlight Merits!\n\nEarn more:\n• Use appliances +1\n• Feed Yuki +3\n• Cook recipes +10–20\n• Chop ingredients +2\n\nSpend in the Decor shop! ✨`);}
+
+// ===== TABS =====
+function switchTab(id,btn){
+  document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('on'));
+  document.querySelectorAll('.tab').forEach(b=>b.classList.remove('on'));
+  document.getElementById(id+'-tab').classList.add('on');
+  btn.classList.add('on');tone(440,.08,'sine',.08);
+}
+
+// ===== GIRL EXPRESSION =====
+function setGirl(eyes,mouth,kao){
+  document.getElementById('chibiEyes').textContent=eyes;
+  document.getElementById('chibiMouth').textContent=mouth;
+  document.getElementById('kao').textContent=kao;
+  document.getElementById('decorKao').textContent=kao;
+}
+
+// ===== SOUND BURST =====
+function showBurst(el,text){
+  const b=document.createElement('div');b.className='sburst';b.textContent=text;
+  el.style.position='relative';el.appendChild(b);
+  setTimeout(()=>b.remove(),1700);
+}
+
+// ===== APPLIANCE USE =====
+const appReactions={
+  stove:{eyes:'≧ ≦',mouth:'O',kao:'(*>‿<*) sizzle sizzle~ so warm!',snd:sndSizzle,burst:'🔥 sizzle~',burners:true},
+  oven:{eyes:'◉ ◉',mouth:'O',kao:'(≧∇≦) waaah~ the oven is on!',snd:sndOven,burst:'🔥 whoosh~',bake:true},
+  microwave:{eyes:'◕ ◕',mouth:'ω',kao:'(◕ω◕✿) brrr~ DING! ✨',snd:sndMicrowave,burst:'📻 brrr~ ding!',micro:true},
+  airfryer:{eyes:'◕ ◕',mouth:'w',kao:'(*^▽^*) whirrrr~ crunch crunch!',snd:sndAirFryer,burst:'💨 whirrrr~'},
+  fridge:{eyes:'⊙ ⊙',mouth:'д',kao:'(◎_◎;) brrr~ so cold!',snd:sndFridge,burst:'❄️ cold!'},
+  freezer:{eyes:'⊙ ⊙',mouth:'A',kao:'(*>﹏<*) icy cold~!',snd:sndFridge,burst:'🥶 freeze!'},
+  pot:{eyes:'♡ ♡',mouth:'ω',kao:'(◕‿◕✿) bubble bubble~ cozy!',snd:sndBubble,burst:'🫧 bubble~',used:true},
+  pan:{eyes:'≧ ≦',mouth:'O',kao:'(*>‿<*) sizzle~ pop pop!',snd:sndSizzle,burst:'🍳 sizzle~',used:true},
+  pan2:{eyes:'≧ ≦',mouth:'O',kao:'(*>‿<*) stir stir stir~!',snd:sndSizzle,burst:'🥘 stir~',used:true},
+  ladle:{eyes:'◕ ◕',mouth:'ω',kao:'(◕‿◕✿) tap tap tap~',snd:()=>sndClink(2),burst:'🥄 tap tap~',used:true},
+  whisk:{eyes:'◕ ◕',mouth:'u',kao:'(*^▽^*) whisk whisk~!',snd:()=>sndClink(3),burst:'🍴 whisk~',used:true},
+  bowl:{eyes:'⌒ ⌒',mouth:'ω',kao:'(◠‿◠✿) clink clink~',snd:()=>sndClink(1),burst:'🥣 clink~',used:true},
+};
+
+function useApp(el,type){
+  const r=appReactions[type]||{eyes:'◕ ◕',mouth:'ω',kao:'(◕‿◕✿) ✨',snd:sndClink,burst:'✨'};
+  r.snd();
+  setGirl(r.eyes,r.mouth,r.kao);
+  showBurst(el,r.burst);
+  addMerits(1,type);
+
+  // Burner glow
+  if(r.burners){
+    ['burnerTL','burnerTR','burnerBL','burnerBR'].forEach((id,i)=>{
+      setTimeout(()=>{
+        const b=document.getElementById(id);if(b){b.classList.add('hot');setTimeout(()=>b.classList.remove('hot'),3000);}
+      },i*150);
+    });
+  }
+  // Oven bake
+  if(r.bake){const w=document.getElementById('ovenWindow');if(w){w.classList.add('baking');setTimeout(()=>w.classList.remove('baking'),3000);}}
+  // Microwave display
+  if(r.micro){
+    const d=document.getElementById('microDisplay');if(d){
+      let s=30;const iv=setInterval(()=>{d.textContent='00:'+String(s).padStart(2,'0');s--;if(s<0){clearInterval(iv);d.textContent='00:00';}},100);
+    }
+  }
+  // Mark used items → send to sink
+  if(r.used){
+    usedItems.add(type);
+    const hook=document.getElementById('hook-'+type);
+    if(hook)hook.classList.add('used');
+    setTimeout(()=>sendToSink(r.burst.split(' ')[0]),4000);
+  }
+  spawnP(el,['✨','🌸','💕']);
+}
+
+// ===== SINK =====
+function useSink(){
+  sndWater();
+  setGirl('◕ ◕','u','(づ◡﹏◡)づ splash splash~ doing the dishes!');
+  // Clean one item
+  if(sinkDirty.length>0){
+    setTimeout(()=>{
+      sinkDirty.shift();
+      updateSinkDisplay();
+      if(sinkDirty.length===0)setGirl('♡ ♡','ω','(◕‿◕✿) all clean~ ✨');
+      sndClink();addMerits(1,'washed up');
+    },1500);
+  }
+  addMerits(1,'used the sink');
+  spawnP(document.querySelector('.sink-unit'),['💧','✨','🌸']);
+}
+
+function sendToSink(emoji){
+  sinkDirty.push(emoji);
+  updateSinkDisplay();
+  setGirl('⌒ ⌒','ω','(◠‿◠✿) that goes in the sink~ tap to wash!');
+}
+
+function updateSinkDisplay(){
+  const s1=document.getElementById('sinkItems1'),s2=document.getElementById('sinkItems2');
+  const half=Math.ceil(sinkDirty.length/2);
+  if(s1)s1.innerHTML=sinkDirty.slice(0,3).join('');
+  if(s2)s2.innerHTML=sinkDirty.slice(3,6).join('');
+}
+
+// ===== CUPBOARDS =====
+const cabContents={
+  snacks:[{e:'🍬',n:'Candy'},{e:'🍫',n:'Chocolate'},{e:'🍿',n:'Popcorn'},{e:'🥨',n:'Pretzel'},{e:'🍪',n:'Cookie'},{e:'🍭',n:'Lollipop'}],
+  spices:[{e:'🧂',n:'Salt'},{e:'🫙',n:'Pepper'},{e:'🌶️',n:'Chilli'},{e:'🧄',n:'Garlic'},{e:'🌿',n:'Herbs'},{e:'🫚',n:'Oil'}],
+  baking:[{e:'🧁',n:'Cupcake'},{e:'🥚',n:'Eggs'},{e:'🧈',n:'Butter'},{e:'🌾',n:'Flour'},{e:'🍯',n:'Honey'},{e:'🍫',n:'Choc chips'}],
+  drinks:[{e:'🧃',n:'Juice'},{e:'🥛',n:'Milk'},{e:'🍵',n:'Tea'},{e:'🫖',n:'Matcha'},{e:'💧',n:'Water'},{e:'🧋',n:'Boba'}],
+  cutlery:[{e:'🍴',n:'Fork'},{e:'🥄',n:'Spoon'},{e:'🔪',n:'Knife'},{e:'🥢',n:'Chopsticks'},{e:'🫙',n:'Jar'},{e:'🧊',n:'Ice'}],
+  misc:[{e:'🥣',n:'Bowl'},{e:'🍲',n:'Pot lid'},{e:'🧲',n:'Tongs'},{e:'⏲️',n:'Timer'},{e:'🧽',n:'Sponge'},{e:'🪣',n:'Bucket'}],
+};
+
+function openCab(type,title){
+  sndPageTurn();
+  document.getElementById('cabTitle').textContent=title;
+  const grid=document.getElementById('cabItems');grid.innerHTML='';
+  (cabContents[type]||[]).forEach(item=>{
+    const d=document.createElement('div');d.className='cab-item';
+    d.innerHTML=`<div style="font-size:2rem">${item.e}</div><div style="font-size:.62rem;font-weight:700;color:var(--text-l)">${item.n}</div>`;
+    d.onclick=()=>{feedGirl(item.e,item.n);sndClink();closeM('cabMod');};
+    grid.appendChild(d);
+  });
+  document.getElementById('cabMod').classList.add('show');
+  setGirl('◕ ◕','ω',`(◕‿◕✿) Opening the ${title}~!`);
+  addMerits(1,'opened cupboard');
+}
+
+// ===== CUTTING BOARD =====
+const choppables=[
+  {e:'🥕',n:'Carrot'},{e:'🥦',n:'Broccoli'},{e:'🍅',n:'Tomato'},
+  {e:'🧅',n:'Onion'},{e:'🥒',n:'Cucumber'},{e:'🍄',n:'Mushroom'},
+  {e:'🫑',n:'Pepper'},{e:'🥔',n:'Potato'},{e:'🧄',n:'Garlic'}
+];
+
+function openCuttingBoard(){
+  const grid=document.getElementById('chopItems');grid.innerHTML='';
+  choppables.forEach(item=>{
+    const s=document.createElement('span');
+    s.innerHTML=`<span title="${item.n}" style="font-size:2rem;cursor:pointer;display:inline-block;padding:6px;border-radius:10px;transition:all .2s" onmouseenter="this.style.transform='scale(1.3)'" onmouseleave="this.style.transform='scale(1)'">${item.e}</span>`;
+    s.onclick=()=>chopItem(item.e,item.n);
+    grid.appendChild(s);
+  });
+  document.getElementById('chopMod').classList.add('show');
+  setGirl('◕ ◕','ω','(◕‿◕✿) Pick something to chop~!');
+  addMerits(1,'used cutting board');
+}
+
+function chopItem(emoji,name){
+  closeM('chopMod');
+  sndChop(4);
+  document.getElementById('boardIngredient').textContent=emoji;
+  setGirl('≧ ≦','O',`(*>‿<*) chop chop chop~ ${name}!`);
+  setTimeout(()=>{
+    basketItems.push(emoji);
+    document.getElementById('basketCount').textContent=basketItems.length+' item'+(basketItems.length>1?'s':'');
+    document.getElementById('boardIngredient').textContent='';
+    setGirl('♡ ♡','ω',`(◕‿◕✿) ${name} chopped~ into the basket! 🧺`);
+    addMerits(2,'chopped '+name);
+    spawnPCenter(['✨','🌸','🔪']);
+  },1400);
+}
+
+// ===== BASKET =====
+function openBasket(){
+  sndClink(1);
+  const c=document.getElementById('basketContents');
+  if(basketItems.length===0){
+    c.innerHTML='<div style="text-align:center;color:var(--text-l);padding:16px;font-size:.9rem">Your basket is empty!<br>Chop some ingredients first 🔪</div>';
+    setGirl('⌒ ⌒','ω','(◠‿◠✿) basket is empty~ chop something!');
+  }else{
+    c.innerHTML=`<div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;padding:10px">
+      ${basketItems.map((e,i)=>`<span style="font-size:2rem;cursor:pointer" title="Remove" onclick="rmBasket(${i})">${e}</span>`).join('')}
+    </div>
+    <div style="font-size:.68rem;color:var(--text-l);text-align:center;margin-top:6px">Tap to remove</div>
+    <button onclick="clearBasket()" style="width:100%;margin-top:10px;background:linear-gradient(135deg,var(--deep),var(--dark));border:none;border-radius:14px;padding:8px;color:white;font-family:'Send Flowers',cursive;font-size:1.15rem;cursor:pointer">Empty Basket 🧺</button>`;
+    setGirl('◕ ◕','ω',`(◕‿◕✿) ${basketItems.length} ingredient${basketItems.length>1?'s':''} ready~!`);
+  }
+  document.getElementById('basketMod').classList.add('show');
+  addMerits(1,'checked basket');
+}
+function rmBasket(i){basketItems.splice(i,1);document.getElementById('basketCount').textContent=basketItems.length>0?basketItems.length+' item'+(basketItems.length>1?'s':''):'empty';closeM('basketMod');if(basketItems.length>0)openBasket();}
+function clearBasket(){basketItems=[];document.getElementById('basketCount').textContent='empty';closeM('basketMod');setGirl('⌒ ⌒','ω','(◠‿◠✿) all cleaned out~!');tone(440,.2);}
+
+// ===== FOOD FEEDING =====
+const foods=[
+  {e:'🍡',n:'Dango',free:true,kao:'(≧∇≦) dango~ so chewy yummy!'},
+  {e:'🍰',n:'Cake',free:true,kao:'(*´▽`*) cake~ so sweet!'},
+  {e:'🍣',n:'Sushi',free:true,kao:'(◕ω◕✿) sushi~ nom nom~'},
+  {e:'🍜',n:'Ramen',free:true,kao:'(◠‿◠✿) slurp slurp~!'},
+  {e:'🧁',n:'Cupcake',free:true,kao:'(✿◠‿◠) sprinkles~!'},
+  {e:'🍓',n:'Strawberry',free:true,kao:'(*^▽^*) so fresh~!'},
+  {e:'🍙',n:'Onigiri',free:true,kao:'(◕‿◕✿) onigiri~!'},
+  {e:'🍮',n:'Pudding',free:true,kao:'(≧◡≦) wobbly pudding~'},
+  {e:'🍡',n:'Mochi',free:false,cost:5,kao:'(*>‿<*) chewy mochi~!'},
+  {e:'🎂',n:'Birthday Cake',free:false,cost:8,kao:'(ﾉ◕ヮ◕)ﾉ CAKE~!!'},
+  {e:'🍦',n:'Ice Cream',free:false,cost:5,kao:'(*°∀°) cold cold~!'},
+  {e:'🍩',n:'Donut',free:false,cost:3,kao:'(◕‿◕) mmm donut~'},
+];
+function buildFoodGrid(){
+  const g=document.getElementById('foodGrid');g.innerHTML='';
+  foods.forEach(f=>{
+    const d=document.createElement('div');d.className='food-btn';
+    const owned=f.free||ownedItems.has('food_'+f.n);
+    d.innerHTML=f.e+(owned?'':'<span class="lk">🔒</span>');
+    d.title=f.n+(f.free?'':` (${f.cost}🌸)`);
+    if(owned){d.onclick=()=>feedGirl(f.e,f.n,f.kao);}
+    else{d.onclick=()=>{if(spendMerits(f.cost)){ownedItems.add('food_'+f.n);buildFoodGrid();feedGirl(f.e,f.n,f.kao);}else alert('Need more Merits! 🌸');};}
+    g.appendChild(d);
+  });
+}
+function feedGirl(emoji,name,kao){
+  sndNom();
+  const face=document.getElementById('chibiFace');
+  face.classList.add('chomping');setTimeout(()=>face.classList.remove('chomping'),1000);
+  setGirl('♡ ♡','ω',kao||(` (≧∇≦) nom nom~ ${emoji}`));
+  setTimeout(()=>setGirl('◕ ◕','ω','(◕‿◕✿) that was delicious~!'),2500);
+  addMerits(3,'fed Yuki');
+  spawnPCenter(['🌸','✨','💕','♡']);
+}
+
+// ===== RECIPE BOOK =====
+const recipes=[
+  {name:'🍳 Sunny Egg Toast',emoji:'🍳',time:'5 min',merits:10,
+   ingredients:['🥚 Egg','🍞 Bread','🧈 Butter','🧂 Salt'],
+   steps:[
+     {text:'Take the bread out of the cupboard and pop it in the toaster~',sound:()=>sndClink(1),kao:'(◕‿◕✿) First~ get the bread ready!'},
+     {text:'Melt a little butter in the pan on the stove. Listen to it sizzle!',sound:sndSizzle,kao:'(*>‿<*) hear that sizzle~? Step 2!'},
+     {text:'Crack the egg gently into the pan. chop chop~',sound:()=>{sndChop(1);setTimeout(sndSizzle,300);},kao:'(≧∇≦) crack! the egg goes in~!'},
+     {text:'Sprinkle a tiny pinch of salt. Let it cook until the edges go white~',sound:()=>sndClink(1),kao:'(◕ω◕✿) almost ready~ smells so good!'},
+     {text:'Place the egg on the toast. Done! Eat up~',sound:sndDing,kao:'(≧∇≦) DONE~ nom nom nom~! 🍳✨'},
+   ]},
+  {name:'🍜 Sakura Ramen',emoji:'🍜',time:'10 min',merits:15,
+   ingredients:['🍜 Noodles','🥚 Egg','🌿 Herbs','🧂 Salt','💧 Water'],
+   steps:[
+     {text:'Fill the pot with water and put it on the stove to boil~',sound:sndBubble,kao:'(◕‿◕✿) Fill up the pot with water!'},
+     {text:'Wait for the bubbles~ it takes a little while! Listen to the bubbling!',sound:sndBubble,kao:'(*^▽^*) bubble bubble bubble~! So satisfying!'},
+     {text:'Gently put the noodles in. Stir slowly with the ladle~',sound:()=>{sndBubble();sndClink(1);},kao:'(≧∇≦) noodles in~ stir stir stir!'},
+     {text:'Crack the egg on the side of the pot and slide it in gently~',sound:()=>{sndChop(1);setTimeout(sndBubble,400);},kao:'(◕ω◕✿) poached egg~ so pretty!'},
+     {text:'Add herbs and salt. Pour into a bowl and slurp away~',sound:sndDing,kao:'(≧∇≦) RAMEN~ slurp slurp~! 🍜💕'},
+   ]},
+  {name:'🧁 Sakura Cupcakes',emoji:'🧁',time:'30 min',merits:20,
+   ingredients:['🌾 Flour','🥚 Eggs','🧈 Butter','🍯 Honey'],
+   steps:[
+     {text:'Soften the butter then mix it with honey in a bowl. Whisk whisk~',sound:()=>{sndClink(3);},kao:'(◕‿◕✿) Whisk the butter and honey~!'},
+     {text:'Crack the eggs in one by one and keep whisking! Listen to the bowl~',sound:()=>{sndChop(1);setTimeout(()=>sndClink(2),300);},kao:'(*^▽^*) crack~ whisk whisk whisk!'},
+     {text:'Fold the flour in gently with a spoon. Nice and soft movements~',sound:()=>sndClink(2),kao:'(◠‿◠✿) fold gently~ so calm~'},
+     {text:'Pour the batter into cupcake cases. Pop them in the oven~',sound:sndOven,kao:'(≧∇≦) into the oven~ whoosh~!'},
+     {text:'Bake for 18 minutes. Ding! Let them cool then decorate~ 🌸',sound:sndDing,kao:'(≧∇≦) cupcakes done~!! 🧁🌸✨'},
+   ]},
+  {name:'🍡 Dango Skewers',emoji:'🍡',time:'15 min',merits:18,
+   ingredients:['🌾 Rice flour','💧 Water','🍯 Sauce'],
+   steps:[
+     {text:'Mix rice flour and a little warm water in a bowl till it\'s doughy~',sound:()=>sndClink(2),kao:'(◕‿◕✿) mix mix mix the dough~!'},
+     {text:'Roll small balls in your hands~ make them round and cute!',sound:()=>sndClink(1),kao:'(*^▽^*) roll roll~ little dango balls!'},
+     {text:'Put the balls on skewers~ press them gently. clink clink!',sound:()=>sndClink(3),kao:'(◕ω◕✿) onto the skewers~ clink!'},
+     {text:'Steam them over a pot of boiling water for 5 minutes~',sound:sndBubble,kao:'(◠‿◠✿) steaming~ bubble bubble~'},
+     {text:'Drizzle with sweet sauce and enjoy~ dango dango~!',sound:sndDing,kao:'(≧∇≦) DANGO~ so chewy and yummy~! 🍡💕'},
+   ]},
+  {name:'🥗 Kawaii Salad',emoji:'🥗',time:'5 min',merits:8,
+   ingredients:['🥬 Lettuce','🍅 Tomato','🫐 Blueberry','🍋 Lemon'],
+   steps:[
+     {text:'Wash all the veggies under the tap~ listen to the water!',sound:sndWater,kao:'(づ◡﹏◡)づ splash splash~ washing veggies!'},
+     {text:'Chop the tomatoes on the cutting board. chop chop chop~',sound:()=>sndChop(4),kao:'(*>‿<*) chop chop chop~ tomatoes!'},
+     {text:'Tear the lettuce into the bowl~ rip rip rip!',sound:()=>noise(0.1,2000,0.08),kao:'(◕‿◕✿) rip the lettuce~ into the bowl!'},
+     {text:'Add blueberries and squeeze fresh lemon juice~ drizzle drizzle~',sound:()=>sndClink(1),kao:'(◠‿◠✿) squeeze the lemon~ drizzle~'},
+     {text:'Toss gently and eat right away~ so fresh and healthy!',sound:sndDing,kao:'(≧∇≦) SALAD~ so fresh~! 🥗✨💚'},
+   ]},
+  {name:'🍮 Jelly Pudding',emoji:'🍮',time:'2 hrs',merits:12,
+   ingredients:['🥛 Milk','🍯 Honey','🧊 Ice'],
+   steps:[
+     {text:'Warm the milk gently in a pot on the stove. Don\'t let it boil~',sound:()=>{sndBubble();},kao:'(◕‿◕✿) warm the milk~ nice and slow~'},
+     {text:'Stir in honey until it dissolves~ clockwise circles~',sound:()=>sndClink(2),kao:'(*^▽^*) stir the honey in~ round and round~'},
+     {text:'Pour slowly into little moulds. Listen to the pour~',sound:()=>sndWater(),kao:'(◠‿◠✿) pour gently~ so satisfying~'},
+     {text:'Put in the fridge for 2 whole hours. Wait patiently~',sound:sndFridge,kao:'(－_－) zzZ waiting~ into the fridge!'},
+     {text:'Pop them out~ jiggle jiggle! Eat with a little spoon~',sound:sndDing,kao:'(≧∇≦) wobbly pudding~!! 🍮💕✨'},
+   ]},
+];
+
+function openRecipeBook(){
+  sndPageTurn();
+  const list=document.getElementById('recipeList');list.innerHTML='';
+  recipes.forEach(r=>{
+    const card=document.createElement('div');card.className='rcard';
+    card.innerHTML=`
+      <div class="rcard-title">${r.name} · ⏱ ${r.time}</div>
+      <div class="chips">${r.ingredients.map(i=>`<span class="chip">${i}</span>`).join('')}</div>
+      <div class="rmerits">🌸 Earn ${r.merits} Starlight Merits!</div>
+      <button class="cook-btn" onclick="pickRecipe(${JSON.stringify(r).split('').map(c=>c==='"'?'&quot;':c).join('')});closeM('recipeMod')">🍳 Cook!</button>`;
+    list.appendChild(card);
+  });
+  setGirl('◕ ◕','ω','(◕‿◕✿) Pick a recipe then tap Cook~!');
+  document.getElementById('recipeMod').classList.add('show');
+  addMerits(1,'opened recipe book');
+}
+
+function pickRecipe(r){
+  if(typeof r==='string')r=JSON.parse(r);
+  currentRecipe=r;cookStep=0;
+  document.getElementById('cookTitle').textContent=r.name;
+  document.getElementById('cookEmoji').textContent=r.emoji;
+  document.getElementById('cookIngList').textContent=r.ingredients.join(' · ');
+  renderSteps(r,0);
+  document.getElementById('cookGo').textContent='🔥 Start Cooking!';
+  document.getElementById('cookGo').disabled=false;
+  document.getElementById('cookMod').classList.add('show');
+  setGirl('◕ ◕','ω',`(ﾉ◕ヮ◕)ﾉ Let's make ${r.name}~! Ready?`);
+}
+
+function renderSteps(r,activeIdx){
+  const div=document.getElementById('cookSteps');div.innerHTML='';
+  r.steps.forEach((s,i)=>{
+    const row=document.createElement('div');
+    row.className='step-row'+(i<activeIdx?' done':i===activeIdx?' active':'');
+    row.innerHTML=`<div class="step-num">${i<activeIdx?'✓':i+1}</div><div class="step-text">${s.text}</div>`;
+    div.appendChild(row);
+  });
+}
+
+function startCooking(){
+  if(!currentRecipe)return;
+  const r=currentRecipe;
+  const btn=document.getElementById('cookGo');
+  btn.disabled=true;btn.textContent='Cooking~...';
+  clearInterval(cookTimer);
+  cookStep=0;
+  doStep(r,0);
+}
+
+function doStep(r,idx){
+  if(idx>=r.steps.length){
+    // Done!
+    sndDing();
+    document.getElementById('cookGo').textContent='✅ Done!';
+    document.getElementById('cookEmoji').textContent='🎉';
+    setGirl('♡ ♡','ω',`(≧∇≦) ${r.name} is ready~! NOM NOM~! 🎉`);
+    addMerits(r.merits,'cooked '+r.name);
+    spawnPCenter(['🌸','✨','🍳','💕','⭐','🎉']);
+    renderSteps(r,r.steps.length);
+    // Send used items to sink
+    ['pot','pan','pan2','bowl'].forEach(t=>{if(usedItems.has(t))sendToSink(appReactions[t].burst.split(' ')[0]);});
+    currentRecipe=null;
+    return;
+  }
+  const step=r.steps[idx];
+  renderSteps(r,idx);
+  setGirl('◕ ◕','ω',step.kao);
+  step.sound();
+  cookTimer=setTimeout(()=>doStep(r,idx+1),2800);
+}
+
+// ===== MODALS =====
+function closeM(id){document.getElementById(id).classList.remove('show');tone(330,.08);}
+document.querySelectorAll('.overlay').forEach(o=>o.addEventListener('click',e=>{if(e.target===o)o.classList.remove('show');}));
+
+// ===== PARTICLES =====
+function spawnP(el,parts){
+  const rect=el?.getBoundingClientRect?.()||{left:window.innerWidth/2,top:window.innerHeight/2,width:0};
+  for(let i=0;i<6;i++){
+    const p=document.createElement('div');p.className='particle';
+    p.textContent=parts[Math.floor(Math.random()*parts.length)];
+    p.style.left=(rect.left+rect.width/2)+'px';p.style.top=rect.top+'px';
+    p.style.setProperty('--tx',(Math.random()*100-50)+'px');
+    p.style.setProperty('--ty',(-60-Math.random()*60)+'px');
+    document.body.appendChild(p);setTimeout(()=>p.remove(),1100);
+  }
+}
+function spawnPCenter(parts){
+  for(let i=0;i<10;i++){
+    const p=document.createElement('div');p.className='particle';
+    p.textContent=parts[Math.floor(Math.random()*parts.length)];
+    p.style.left=(window.innerWidth*.65+Math.random()*80-40)+'px';
+    p.style.top=(window.innerHeight*.4+Math.random()*40)+'px';
+    p.style.setProperty('--tx',(Math.random()*120-60)+'px');
+    p.style.setProperty('--ty',(-80-Math.random()*80)+'px');
+    document.body.appendChild(p);setTimeout(()=>p.remove(),1100);
+  }
+}
+
+// ===== DECOR SHOP =====
+const pets=[
+  {id:'pet_cat',e:'🐱',n:'Sakura Cat',free:true},{id:'pet_dog',e:'🐶',n:'Mochi Pup',free:true},
+  {id:'pet_bunny',e:'🐰',n:'Hanami Bunny',free:true},{id:'pet_hamster',e:'🐹',n:'Tanghulu Ham',cost:8},
+  {id:'pet_fox',e:'🦊',n:'Kitsune Fox',cost:12},{id:'pet_panda',e:'🐼',n:'Panda',cost:15},
+];
+const outfits=[
+  {id:'o_kimono',e:'👘',n:'Kimono',free:true},{id:'o_sari',e:'🥻',n:'Sari',free:true},
+  {id:'o_bow',e:'🎀',n:'Bow Dress',cost:5},{id:'o_chef',e:'🧑‍🍳',n:'Chef',cost:8},
+  {id:'o_fairy',e:'🧚',n:'Fairy',cost:10},
+];
+const furns=[
+  {id:'furn_chair',e:'🪑',n:'Chair',free:true},{id:'furn_lantern',e:'🏮',n:'Lantern',free:true},
+  {id:'furn_lights',e:'✨',n:'Fairy Lights',cost:5},{id:'furn_bloom',e:'🌸',n:'Blossom Table',cost:8},
+];
+const decorIs=[
+  {id:'decor_flower',e:'🌸',n:'Flowers',free:true},{id:'decor_sakura',e:'🌺',n:'Sakura',free:true},
+  {id:'decor_star',e:'⭐',n:'Stars',cost:3},{id:'decor_balloon',e:'🎈',n:'Balloon',cost:3},
+  {id:'decor_cake',e:'🎂',n:'Cake Decor',cost:5},{id:'decor_candle',e:'🪔',n:'Candle',cost:4},
+];
+const walls=[
+  {id:'wall_pink',c:'linear-gradient(180deg,#fce8f5,#f5d0e5)',free:true,n:'Sakura Pink'},
+  {id:'wall_lav',c:'linear-gradient(180deg,#e8e0f8,#d5c5f0)',free:true,n:'Lavender'},
+  {id:'wall_mint',c:'linear-gradient(180deg,#d0f0e0,#b0e0c0)',cost:5,n:'Mint'},
+  {id:'wall_sky',c:'linear-gradient(180deg,#d0e8f8,#b0ceec)',cost:5,n:'Sky Blue'},
+  {id:'wall_peach',c:'linear-gradient(180deg,#f8e0cc,#f0c8a8)',cost:8,n:'Peach'},
+];
+
+function buildShopItem(item,action){
+  const d=document.createElement('div');
+  const owned=item.free||ownedItems.has(item.id);
+  d.className='sitem'+(owned?' owned':'');
+  d.innerHTML=`<div class="semoji">${item.e||'🎨'}</div><div class="sname">${item.n}</div><div class="sprice ${owned?'free':''}">${owned?'✓ Free':'🌸 '+item.cost}</div>`;
+  d.onclick=()=>{
+    if(owned){action();tone(440,.08,'sine',.1);}
+    else if(spendMerits(item.cost)){ownedItems.add(item.id);action();addMerits(0,'');buildDecorShop();}
+    else alert(`Need ${item.cost} Merits! 🌸 You have ${merits}.`);
+  };
+  return d;
+}
+
+function buildDecorShop(){
+  const grids={pets:'petsGrid',furns:'furnGrid',decor:'decorGrid'};
+  document.getElementById('petsGrid').innerHTML='';
+  document.getElementById('furnGrid').innerHTML='';
+  document.getElementById('decorGrid').innerHTML='';
+  document.getElementById('outfitsGrid').innerHTML='';
+  document.getElementById('wallGrid').innerHTML='';
+
+  pets.forEach(item=>document.getElementById('petsGrid').appendChild(buildShopItem(item,()=>placeItem(item.e))));
+  furns.forEach(item=>document.getElementById('furnGrid').appendChild(buildShopItem(item,()=>placeItem(item.e))));
+  decorIs.forEach(item=>document.getElementById('decorGrid').appendChild(buildShopItem(item,()=>placeItem(item.e))));
+
+  outfits.forEach(item=>{
+    const b=document.createElement('button');b.className='obtn'+(currentOutfit===item.e?' on':'');
+    b.textContent=item.e+' '+item.n+(item.free||ownedItems.has(item.id)?'':' 🌸'+item.cost);
+    b.onclick=()=>{
+      const owned=item.free||ownedItems.has(item.id);
+      if(owned){setOutfit(item.e);buildDecorShop();}
+      else if(spendMerits(item.cost)){ownedItems.add(item.id);setOutfit(item.e);buildDecorShop();}
+      else alert(`Need ${item.cost} Merits!`);
+    };
+    document.getElementById('outfitsGrid').appendChild(b);
+  });
+
+  walls.forEach(item=>{
+    const d=document.createElement('div');
+    d.style.cssText=`width:38px;height:38px;border-radius:50%;background:${item.c};border:3px solid var(--pink);cursor:pointer;transition:transform .2s;box-shadow:0 2px 8px rgba(0,0,0,.2)`;
+    d.title=item.n+(item.free?'':' 🌸'+item.cost);
+    d.onmouseenter=()=>d.style.transform='scale(1.15)';d.onmouseleave=()=>d.style.transform='scale(1)';
+    d.onclick=()=>{
+      const owned=item.free||ownedItems.has(item.id);
+      if(owned){document.getElementById('decorWall').style.background=item.c;}
+      else if(spendMerits(item.cost)){ownedItems.add(item.id);document.getElementById('decorWall').style.background=item.c;}
+      else alert(`Need ${item.cost} Merits!`);
+    };
+    document.getElementById('wallGrid').appendChild(d);
+  });
+}
+
+function setOutfit(e){
+  currentOutfit=e;
+  document.getElementById('chibiBody').textContent=e;
+  document.getElementById('decorBody').textContent=e;
+  setGirl('◕ ◕','ω','(◕‿◕✿) New outfit~! ✨');
+  addMerits(2,'changed outfit');
+}
+
+function placeItem(emoji){
+  const room=document.getElementById('placedItems');
+  const item=document.createElement('div');item.className='placed-item';
+  item.textContent=emoji;
+  item.style.left=(8+Math.random()*75)+'%';item.style.top=(8+Math.random()*65)+'%';
+  let drag=false,ox=0,oy=0;
+  item.onmousedown=e=>{drag=true;ox=e.clientX-item.offsetLeft;oy=e.clientY-item.offsetTop;item.style.zIndex=50;e.preventDefault();};
+  document.onmousemove=e=>{if(drag){item.style.left=(e.clientX-ox)+'px';item.style.top=(e.clientY-oy)+'px';}};
+  document.onmouseup=()=>{drag=false;item.style.zIndex=1;};
+  item.ondblclick=()=>item.remove();
+  room.appendChild(item);
+  tone(440,.08,'sine',.1);
+  setGirl('◕ ◕','ω','(◕‿◕✿) So cute~! ✨');
+}
+
+// ===== IDLE CHATTER =====
+const idleKao=[
+  {e:'◕ ◕',m:'ω',k:'(◕‿◕✿) Tap something in the kitchen~!'},
+  {e:'⌒ ⌒',m:'ω',k:'(◠‿◠✿) What shall we cook today~?'},
+  {e:'♡ ♡',m:'u',k:'(✿◠‿◠) I love cooking with you~! ♡'},
+  {e:'◕ ◕',m:'3',k:'(づ◡﹏◡)づ so peaceful and cozy~'},
+  {e:'⌒ ⌒',m:'ω',k:'(◠‿◠✿) Open the recipe book~! 📖'},
+];
+let idleIdx=0;
+setInterval(()=>{
+  if(!currentRecipe){
+    const k=idleKao[idleIdx%idleKao.length];idleIdx++;
+    // Only update if currently idle
+    const cur=document.getElementById('kao').textContent;
+    if(cur.includes('Tap')||cur.includes('cook')||cur.includes('peace')||cur.includes('love')||cur.includes('Open'))
+      setGirl(k.e,k.m,k.k);
+  }
+},7000);
+
+// ===== INIT =====
+spawnPetals();
+buildTiles();
+buildFoodGrid();
+buildDecorShop();
+</script>
+<script>if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script>
+</body>
+</html>
