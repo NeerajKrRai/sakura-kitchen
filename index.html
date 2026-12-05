@@ -558,12 +558,37 @@ body{font-family:'Nunito',sans-serif;background:linear-gradient(135deg,#fdf0f5,#
 let merits = 50;
 let currentRecipe = null;
 let currentOutfit = '👘';
-let ownedItems = new Set(['pet_cat','pet_dog','pet_bunny','decor_flower','decor_sakura','wall_pink','furn_chair','furn_lantern']);
+const DEFAULT_OWNED = ['pet_cat','pet_dog','pet_bunny','decor_flower','decor_sakura','wall_pink','furn_chair','furn_lantern'];
+let ownedItems = new Set(DEFAULT_OWNED);
 let basketItems = [];
 let sinkDirty = [];
 let usedItems = new Set(); // track what's been used
 let cookStep = 0;
 let cookTimer = null;
+let currentWall = 'wall_pink';   // selected decor wall (id)
+let placedItemsList = [];        // persisted decor placements: [{e,left,top}]
+
+// ===== PERSISTENCE (localStorage) — merits + decor survive reloads =====
+const SAVE_KEY = 'sk_save';
+function save(){
+  try{
+    localStorage.setItem(SAVE_KEY, JSON.stringify({
+      merits: merits, owned: [...ownedItems], outfit: currentOutfit,
+      wall: currentWall, placed: placedItemsList
+    }));
+  }catch(e){}
+}
+function wallCss(id){const w=walls.find(x=>x.id===id);return w?w.c:null;}
+function load(){
+  let s=null;
+  try{ s=JSON.parse(localStorage.getItem(SAVE_KEY)||'null'); }catch(e){ s=null; }
+  if(!s)return;
+  if(typeof s.merits==='number')merits=s.merits;
+  if(Array.isArray(s.owned))ownedItems=new Set(s.owned);
+  if(typeof s.outfit==='string')currentOutfit=s.outfit;
+  if(typeof s.wall==='string')currentWall=s.wall;
+  if(Array.isArray(s.placed))placedItemsList=s.placed.filter(p=>p&&typeof p.e==='string'&&typeof p.left==='string'&&typeof p.top==='string');
+}
 
 // ===== AUDIO ENGINE — real ASMR sounds =====
 let AC = null;
@@ -682,8 +707,9 @@ function addMerits(n,reason){
   t.textContent=`🌸 +${n} Merit${n>1?'s':''}! (${reason})`;
   t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),2200);
   tone(660,.15,'sine',.1);setTimeout(()=>tone(880,.15,'sine',.1),160);
+  save();
 }
-function spendMerits(n){if(merits>=n){merits-=n;document.getElementById('mc').textContent=merits;return true;}return false;}
+function spendMerits(n){if(merits>=n){merits-=n;document.getElementById('mc').textContent=merits;save();return true;}return false;}
 function showMeritsInfo(){alert(`🌸 ${merits} Sakura Starlight Merits!\n\nEarn more:\n• Use appliances +1\n• Feed Yuki +3\n• Cook recipes +10–20\n• Chop ingredients +2\n\nSpend in the Decor shop! ✨`);}
 
 // ===== TABS =====
@@ -1136,8 +1162,8 @@ function buildDecorShop(){
     d.onmouseenter=()=>d.style.transform='scale(1.15)';d.onmouseleave=()=>d.style.transform='scale(1)';
     d.onclick=()=>{
       const owned=item.free||ownedItems.has(item.id);
-      if(owned){document.getElementById('decorWall').style.background=item.c;}
-      else if(spendMerits(item.cost)){ownedItems.add(item.id);document.getElementById('decorWall').style.background=item.c;}
+      if(owned){document.getElementById('decorWall').style.background=item.c;currentWall=item.id;save();}
+      else if(spendMerits(item.cost)){ownedItems.add(item.id);document.getElementById('decorWall').style.background=item.c;currentWall=item.id;save();buildDecorShop();}
       else alert(`Need ${item.cost} Merits!`);
     };
     document.getElementById('wallGrid').appendChild(d);
@@ -1153,18 +1179,30 @@ function setOutfit(e){
 }
 
 function placeItem(emoji){
-  const room=document.getElementById('placedItems');
-  const item=document.createElement('div');item.className='placed-item';
-  item.textContent=emoji;
-  item.style.left=(8+Math.random()*75)+'%';item.style.top=(8+Math.random()*65)+'%';
-  let drag=false,ox=0,oy=0;
-  item.onmousedown=e=>{drag=true;ox=e.clientX-item.offsetLeft;oy=e.clientY-item.offsetTop;item.style.zIndex=50;e.preventDefault();};
-  document.onmousemove=e=>{if(drag){item.style.left=(e.clientX-ox)+'px';item.style.top=(e.clientY-oy)+'px';}};
-  document.onmouseup=()=>{drag=false;item.style.zIndex=1;};
-  item.ondblclick=()=>item.remove();
-  room.appendChild(item);
+  const rec={e:emoji, left:(8+Math.random()*75)+'%', top:(8+Math.random()*65)+'%'};
+  placedItemsList.push(rec);
+  renderPlacedItem(rec);
+  save();
   tone(440,.08,'sine',.1);
   setGirl('◕ ◕','ω','(◕‿◕✿) So cute~! ✨');
+}
+function renderPlacedItem(rec){
+  const room=document.getElementById('placedItems');if(!room)return;
+  const item=document.createElement('div');item.className='placed-item';
+  item.textContent=rec.e;
+  item.style.left=rec.left;item.style.top=rec.top;
+  let drag=false,ox=0,oy=0;
+  item.onmousedown=e=>{drag=true;ox=e.clientX-item.offsetLeft;oy=e.clientY-item.offsetTop;item.style.zIndex=50;e.preventDefault();};
+  // per-item listeners (closure over `item`/`rec`) so every placed item stays draggable
+  document.addEventListener('mousemove',e=>{if(drag){item.style.left=(e.clientX-ox)+'px';item.style.top=(e.clientY-oy)+'px';}});
+  document.addEventListener('mouseup',()=>{if(drag){drag=false;item.style.zIndex=1;rec.left=item.style.left;rec.top=item.style.top;save();}});
+  item.ondblclick=()=>{item.remove();const i=placedItemsList.indexOf(rec);if(i>-1)placedItemsList.splice(i,1);save();};
+  room.appendChild(item);
+}
+function renderAllPlaced(){
+  const room=document.getElementById('placedItems');if(!room)return;
+  room.innerHTML='';
+  placedItemsList.forEach(renderPlacedItem);
 }
 
 // ===== IDLE CHATTER =====
@@ -1187,10 +1225,19 @@ setInterval(()=>{
 },7000);
 
 // ===== INIT =====
+load();
 spawnPetals();
 buildTiles();
 buildFoodGrid();
 buildDecorShop();
+// apply persisted visuals (outfit, wall colour, placed decor)
+(function(){
+  const mc=document.getElementById('mc');if(mc)mc.textContent=merits;
+  const b=document.getElementById('chibiBody');if(b)b.textContent=currentOutfit;
+  const db=document.getElementById('decorBody');if(db)db.textContent=currentOutfit;
+  const wc=wallCss(currentWall);if(wc){const dw=document.getElementById('decorWall');if(dw)dw.style.background=wc;}
+  renderAllPlaced();
+})();
 </script>
 <script>if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script>
 </body>
